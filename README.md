@@ -15,6 +15,15 @@ I design and build AI systems across the model lifecycle, from training and infe
 | Security and governance | [AgentGuard](https://github.com/sachncs/agent-guard) · [Groundwork](https://github.com/sachncs/groundwork) | Policy-based authorization, scoped delegation, auditability and permission-aware knowledge access through MCP. |
 | ML lifecycle and continual learning | [SCMLE](https://github.com/sachncs/scmle) · [PJepa](https://github.com/sachncs/pjepa) · [TSN-Affinity](https://github.com/sachncs/tsn-affinity) | Reproducible evaluation, model lifecycle controls and research into continual learning. |
 
+## Measured results
+
+These are independent research and engineering experiments, not production customer metrics.
+
+- **Model training:** TinyLM's 3.7M- and 12.9M-parameter models scored 67.4 and 74.8 on the official BLiMP pipeline. Both were trained locally from scratch; each final size has one run, the original 90-point target was not reached, and released weights are research-only. [Experiment report](https://github.com/sachncs/tinylm/blob/main/docs/paper.md).
+- **Inference research:** KVFold compares cache compression with integer quantisation at matched memory budgets. At approximately 4x compression on one GPT-2 layer, JoLT reduced value reconstruction error from 0.156 to 0.084, while key error increased from 0.126 to 0.159. No serving-throughput claim follows from that CPU experiment. [Raw reconstruction results](https://github.com/sachncs/kvcompress/blob/master/results/reconstruction.json).
+- **Knowledge engineering:** An offline replay across 20 versions of a real source guide matched all 102 expected concept changes, with zero false positives or negatives; every incremental build matched a fresh build. [Raw replay data](https://github.com/sachncs/knowledge/blob/master/eval/results/replay.json).
+- **Retrieval:** Foveate reported 67% correct answers versus 50% for plain RAG on 30 FinanceBench questions, and abstained on all 20 unanswerable questions. It was slower and less consistent than plain RAG. This is a small self-run study, not a production SLA. [Benchmark report](https://github.com/sachncs/foveate/blob/master/docs/benchmarks.md).
+
 ## How I work
 
 I start with the constraints: data quality, model behavior, latency, compute, access boundaries and failure modes. I prefer architectures with explicit interfaces, tests that expose regressions, and measurements that make trade-offs visible.
