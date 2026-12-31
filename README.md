@@ -1,34 +1,34 @@
 # Sachin C S
 
-**AI/ML Architect | LLM engineering, agentic systems and ML infrastructure**
+**AI/ML Architect | LLM inference, agentic AI and evaluation**
 
-I design and build AI systems across the model lifecycle, from training and inference to retrieval, agent execution, evaluation and deployment. My experience includes multi-tenant AI platforms, distributed data and inference services, and the infrastructure that keeps them running.
+I build reliable intelligence: systems where model behavior, latency, access boundaries and failure modes can be measured. My public work spans model training, distributed inference, retrieval, agent orchestration and security.
 
-## Selected work
+## Selected engineering and research
 
-| Domain | Project | What it demonstrates |
-| --- | --- | --- |
-| Model engineering | [TinyLM](https://github.com/sachncs/tinylm) | Small language models trained from scratch; data preparation, tokenization, model architecture, checkpoints and reproducible evaluation. |
-| Inference optimization | [KVFold](https://github.com/sachncs/kvcompress) | KV-cache compression, rate–distortion trade-offs and comparative benchmarks for decoder-only models. Independent implementation of the published JoLT method. |
-| Retrieval and context | [Foveate](https://github.com/sachncs/foveate) · [Knowledge](https://github.com/sachncs/knowledge) · [Trivium](https://github.com/sachncs/trivium) | Grounded document intelligence, source provenance, hybrid search and retrieval benchmarking. |
-| Agentic systems | [Promptsheon](https://github.com/sachncs/promptsheon) · [Alfred](https://github.com/sachncs/alfred) | Agent workflow execution, state, tool integration, evaluation, control and release engineering. |
-| Security and governance | [AgentGuard](https://github.com/sachncs/agent-guard) · [Groundwork](https://github.com/sachncs/groundwork) | Policy-based authorization, scoped delegation, auditability and permission-aware knowledge access through MCP. |
-| ML lifecycle and continual learning | [SCMLE](https://github.com/sachncs/scmle) · [PJepa](https://github.com/sachncs/pjepa) · [TSN-Affinity](https://github.com/sachncs/tsn-affinity) | Reproducible evaluation, model lifecycle controls and research into continual learning. |
+| Project | Engineering focus |
+| --- | --- |
+| [TinyLM](https://github.com/sachncs/tinylm) | Language models trained from scratch: data, architecture, training and evaluation. |
+| [Membrane](https://github.com/sachncs/membrane) · [KVFold](https://github.com/sachncs/kvcompress) | Distributed prefill/decode, KV-cache reuse and compression; memory and reconstruction trade-offs. |
+| [Promptsheon](https://github.com/sachncs/promptsheon) · [Methodos](https://github.com/sachncs/methodos) | Versioned agent execution, tool integration, procedural graphs and evaluation. |
+| [Foveate](https://github.com/sachncs/foveate) · [Knowledge](https://github.com/sachncs/knowledge) · [Trivium](https://github.com/sachncs/trivium) | Grounded retrieval, provenance, hybrid search and retrieval benchmarking. |
+| [AgentGuard](https://github.com/sachncs/agent-guard) · [Redax](https://github.com/sachncs/redax) | Policy-based agent authorization, scoped delegation, audit records and local PII redaction. |
+| [Groundwork](https://github.com/sachncs/groundwork) · [SCMLE](https://github.com/sachncs/scmle) · [PJepa](https://github.com/sachncs/pjepa) | Permission-aware knowledge access, autonomous ML lifecycle and continual learning research. |
 
-## Measured results
+## Results, with their limits
 
-These are independent research and engineering experiments, not production customer metrics.
+Measurements below are from public, self-run experiments, not customer deployments or independently certified results.
 
-- **Model training:** TinyLM's 3.7M- and 12.9M-parameter models scored 67.4 and 74.8 on the official BLiMP pipeline. Both were trained locally from scratch; each final size has one run, the original 90-point target was not reached, and released weights are research-only. [Experiment report](https://github.com/sachncs/tinylm/blob/main/docs/paper.md).
-- **Inference research:** KVFold compares cache compression with integer quantisation at matched memory budgets. At approximately 4x compression on one GPT-2 layer, JoLT reduced value reconstruction error from 0.156 to 0.084, while key error increased from 0.126 to 0.159. No serving-throughput claim follows from that CPU experiment. [Raw reconstruction results](https://github.com/sachncs/kvcompress/blob/master/results/reconstruction.json).
-- **Knowledge engineering:** An offline replay across 20 versions of a real source guide matched all 102 expected concept changes, with zero false positives or negatives; every incremental build matched a fresh build. [Raw replay data](https://github.com/sachncs/knowledge/blob/master/eval/results/replay.json).
-- **Retrieval:** Foveate reported 67% correct answers versus 50% for plain RAG on 30 FinanceBench questions, and abstained on all 20 unanswerable questions. It was slower and less consistent than plain RAG. This is a small self-run study, not a production SLA. [Benchmark report](https://github.com/sachncs/foveate/blob/master/docs/benchmarks.md).
+- **Model training:** TinyLM's 3.7M- and 12.9M-parameter models recorded BLiMP scores of 67.4 and 74.8. One final run per size; the 90-point target was missed and released weights are research-only. [Experiment report](https://github.com/sachncs/tinylm/blob/main/docs/paper.md).
+- **Inference research:** At approximately 4× KV-cache compression on a GPT-2 layer, KVFold's implementation of JoLT reduced relative value reconstruction error from 0.156 to 0.084; key error increased from 0.126 to 0.159. CPU-only benchmark; not a serving-throughput result. [Raw results](https://github.com/sachncs/kvcompress/blob/master/results/reconstruction.json).
+- **Privacy engineering:** Redax's local regex API recorded 634 requests/s and p95 latency of 127.2 ms over 1,000 requests at concurrency 80; all returned HTTP 200. This measures that workload, not redaction recall or production SLA. [Raw benchmark](https://github.com/sachncs/redax/blob/master/docs/benchmarks/regex-api-ramp-80.json).
+- **Retrieval:** Foveate recorded 67% vs. 50% answer correctness on 30 FinanceBench questions and 20/20 abstentions on constructed unanswerables; median latency increased from 4.7 to 7.0 s and consistency fell from 70% to 57%. Small self-run comparison. [Benchmark report](https://github.com/sachncs/foveate/blob/master/docs/benchmarks.md).
+- **Agent evaluation:** Methodos's local HotpotQA comparison found that graph guidance reduced mean F1 from 0.2420 to 0.1609 across 100 tasks and three seeds. An unevolved graph and four-step solver budget are plausible contributors; no causal fix or paper-scale replication has been demonstrated. [Evaluation report](https://github.com/sachncs/methodos/blob/08e59f1d6981523564b40d1bc11c0ed11948d3b0/docs/evaluation.md).
+- **Knowledge engineering:** Offline replay across 20 source versions matched all 102 expected concept changes, with equivalent incremental and fresh builds. A single source history, not a general accuracy guarantee. [Raw replay data](https://github.com/sachncs/knowledge/blob/master/eval/results/replay.json).
 
-## How I work
+## Approach
 
-I start with the constraints: data quality, model behavior, latency, compute, access boundaries and failure modes. I prefer architectures with explicit interfaces, tests that expose regressions, and measurements that make trade-offs visible.
-
-The repositories above contain implementations, design decisions, experiments and their limitations. Some are research projects or early-stage tools; their documentation describes what has and has not been validated.
+Research is useful when it informs engineering decisions. I prefer clear interfaces, observable execution, reproducible evaluation and explicit trade-offs. Some repositories are reference implementations or experimental tools; read the linked evidence and limitations before treating them as production-ready.
 
 **Languages:** Python, Rust, TypeScript/JavaScript and Go.
 
